@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAYO BELL</title>
+<meta name="claude:search" content="The website for KAYO BELL, a gifting brand that makes six-sided gift boxes with seven compartments, one surprise to open each day for a week. Visitors tap an illustrated box to choose a collection, then build their Bell step by step: write a gift tag, pick the arrival date, fill six drawers with gift categories on a hexagon diagram, choose the day-seven finale and send the request. They can also sign up to be notified. Soft, elegant cream-and-white site with warm blood-red accents and a delicate serif, like a boutique gift shop or premium advent-calendar brand.">
+<meta name="description" content="KAYO BELL makes seven-day gift boxes: six drawers and one compartment under the lid, a new surprise every day for a week. Choose a Birthday, Anniversary or Love Bell, or design a Custom Bell.">
+<meta property="og:title" content="KAYO BELL: Don't give them one moment. Give them seven.">
+<meta property="og:description" content="Seven days. Seven surprises. One unforgettable experience.">
+<link rel="icon" href="logo-bell.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, elegant, warm; a thoughtful friend, never a shop.
+   IDEA: the page is the gift box itself: tap it, the lid lifts, the choices come out.
+   PICTURE: a flat, hand-drawn-style six-sided box (rose-brown line like the logo) with a blood-red bow.
+   COLOUR and TYPE: cream and white lead; warm blood red #9B1D20 for bow, buttons, headings' accents; logo rose-brown for line work. Cormorant Garamond + Lato (the logo's own lettering).
+   LAYOUT: centred logo header, centred hero with the box, calm cream bands, one red band to sign up. */
+:root{color-scheme:light;
+--red:#9b1d20;--red-d:#7a1518;--rose:#834e43;--blush:#f6dfdc;--butter:#f6e3b4;
+--paper:#fbf6f0;--white:#fffdfa;--ink:#2e1a17;--mute:#7b625c;--line:#eadcd2}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Lato,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em;color:var(--ink)}
+h1{font-size:clamp(40px,5.6vw,68px)}h2{font-size:clamp(32px,3.8vw,48px)}h3{font-size:26px;line-height:1.2}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--red)}
+p{margin:0 0 1em}a{color:inherit}.wrap{max-width:1180px;margin:0 auto}.band{padding:clamp(52px,7vw,100px) max(5vw,18px)}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:56ch}
+.center{text-align:center}.center .lede{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:0;font:700 15px Lato,sans-serif;letter-spacing:.02em;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
+.b-red{background:var(--red);color:#fff8f2}.b-red:hover{background:var(--red-d)}
+.b-line{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}.b-line:hover{background:var(--blush)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pill{display:inline-block;font:700 12.5px Lato,system-ui,sans-serif;letter-spacing:.03em;padding:5px 12px;border-radius:999px;background:var(--blush);color:var(--red-d)}
+.orn{display:block;width:120px;height:14px;margin:0 auto 18px;color:var(--rose)}
+
+.formwrap{max-width:720px;margin:0 auto}
+label.f{display:block;margin:0 0 16px;font-weight:700;font-size:15px}label.f span.o{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;margin-top:6px;font:16px Lato,system-ui,sans-serif;color:var(--ink);background:var(--white);border:1px solid #dccabd;border-radius:12px;padding:13px 14px;min-height:50px}
+textarea{min-height:96px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--red)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.err{color:var(--red);font-size:14px;font-weight:700;min-height:20px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:8px 0}.chk input{width:20px;height:20px;min-height:0;margin:3px 0 0;flex:none;accent-color:var(--red)}
+.done{text-align:center;padding:24px 0}.done svg{width:96px;height:96px;margin-bottom:10px}
+.datebox input{width:auto;min-width:200px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="orn" viewBox="0 0 120 14"><path d="M0 7h46M74 7h46" stroke="currentColor" stroke-width="1"/><path d="M60 1c3 3 3 9 0 12-3-3-3-9 0-12zM52 7c3-2 6-2 8 0-2 2-5 2-8 0zM68 7c-3-2-6-2-8 0 2 2 5 2 8 0z" fill="currentColor"/></symbol></svg>
+
+<style>
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,253,250,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:8px max(4vw,16px)}
+.hd nav{display:flex;gap:4px;flex-wrap:wrap}.hd nav.r{justify-content:flex-end;align-items:center}
+.hd nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;color:var(--ink)}
+.hd nav a:hover,.hd nav a[aria-current]{color:var(--red)}
+.logo img{height:74px;width:auto;display:block}
+.hd nav a.btn{min-height:42px;padding:0 18px;margin-left:6px;color:#fff8f2}.hd nav a.btn:hover{color:#fff}
+.burger,.mnot{display:none}
+.drawer{display:none}
+@media(max-width:960px){.hd nav{display:none}.burger{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer}.mnot{display:flex;justify-content:flex-end}.mnot a{font:700 14px Lato,system-ui,sans-serif;color:var(--red);text-decoration:none;padding:10px 4px}.logo img{height:58px}
+ .drawer.open{display:flex;flex-direction:column;padding:6px 18px 16px;border-top:1px solid var(--line)}.drawer a{padding:12px 4px;text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}}
+</style>
+<header class="hd">
+ <div class="wrap">
+  <nav aria-label="Primary"><a href="#bells">The Bells</a><a href="#how">How it works</a><a href="#build">Build your Bell</a></nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="logo" href="#home"><img src="logo-bell-name.png" alt="KAYO BELL" width="77" height="80"></a>
+  <nav class="r" aria-label="Secondary"><a href="#story">Our story</a><a href="#contact">Contact</a><a class="btn b-red" href="#notify">Notify me</a></nav>
+  <div class="mnot"><a href="#notify">Notify me</a></div>
+ </div>
+ <div class="drawer" id="drawer"><a href="#bells">The Bells</a><a href="#how">How it works</a><a href="#build">Build your Bell</a><a href="#story">Our story</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section data-view="home">
+<style>
+.hero{background:radial-gradient(70% 60% at 50% 62%,#fff 0%,var(--paper) 70%);padding:clamp(36px,5vw,64px) max(5vw,16px) clamp(40px,5vw,72px);text-align:center;overflow:hidden}
+.hero h1{max-width:15ch;margin:0 auto .3em}
+.hero .lede{margin:0 auto}
+.boxzone{position:relative;max-width:1100px;margin:18px auto 0;min-height:500px;display:grid;place-items:center}
+.boxbtn{background:none;border:0;padding:0;cursor:pointer;width:min(400px,86vw);display:block;border-radius:30px;-webkit-tap-highlight-color:transparent}
+.boxbtn svg{width:100%;height:auto;display:block;overflow:visible}
+.boxbtn .lid{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.boxbtn .glow{opacity:0;transition:opacity .6s .15s}
+.boxbtn[aria-expanded=true] .lid{transform:translate(0,-74px) rotate(-5deg)}.boxbtn[aria-expanded=true] .glow{opacity:1}
+.boxbtn:not([aria-expanded=true]):hover .lid{transform:translateY(-6px)}
+.tap{font:500 italic 22px "Cormorant Garamond",serif;color:var(--rose);margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px}
+.tap i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(155,29,32,.45)}100%{box-shadow:0 0 0 12px rgba(155,29,32,0)}}
+.cats{list-style:none;margin:0;padding:0}
+.cats a{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;box-shadow:0 14px 30px -22px rgba(90,30,20,.45);transition:border-color .2s,transform .2s}
+.cats a:hover{border-color:var(--red);transform:translateY(-2px)}
+.cats .sw{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center}
+.cats b{display:block;font:600 21px/1.1 "Cormorant Garamond",serif}.cats small{color:var(--mute);font-size:13.5px}
+.cats .soon{opacity:.75}
+@media(min-width:981px){
+ .cats li{position:absolute;width:250px;opacity:0;pointer-events:none;transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+ .cats li:nth-child(1){left:2%;top:6%;transform:translate(120px,40px)}.cats li:nth-child(2){left:0;top:38%;transform:translate(140px,0)}.cats li:nth-child(3){left:2%;top:70%;transform:translate(120px,-40px)}
+ .cats li:nth-child(4){right:2%;top:6%;transform:translate(-120px,40px)}.cats li:nth-child(5){right:0;top:38%;transform:translate(-140px,0)}.cats li:nth-child(6){right:2%;top:70%;transform:translate(-120px,-40px)}
+ .open .cats li{opacity:1;pointer-events:auto;transform:none}
+ .open .cats li:nth-child(2),.open .cats li:nth-child(5){transition-delay:.08s}.open .cats li:nth-child(3),.open .cats li:nth-child(6){transition-delay:.16s}}
+@media(max-width:980px){.boxzone{min-height:0}.cats{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:18px}.open .cats{display:grid}.cats a{flex-direction:column;text-align:center;gap:6px;padding:14px 10px}.cats small{font-size:12.5px}}
+@media(max-width:420px){.cats b{font-size:19px}}
+.close{display:none;margin:16px auto 0}.open .close{display:inline-flex}.open .tap{display:none}
+.hero .note{font-size:13.5px;color:var(--mute);margin-top:16px}
+</style>
+<div class="hero" id="heroBox">
+ <h1>Don't give them one moment. <em>Give them seven.</em></h1>
+ <p class="lede">Seven days. Seven surprises. One unforgettable experience.</p>
+ <div class="boxzone">
+  <button class="boxbtn" id="boxbtn" aria-expanded="false" aria-controls="cats" aria-label="Open the gift box to choose a Bell"></button>
+  <ul class="cats" id="cats"></ul>
+ </div>
+ <div class="tap"><i></i>Tap the box to open it</div>
+ <button class="btn b-line close" id="closeBox">Close the box</button>
+ <p class="note">Six drawers around the sides, and day seven waits under the lid. About 10 inches tall, with room for real gifts. Or <a href="#build" style="color:var(--red)">build your own Bell</a> below.</p>
+</div>
+
+<style>
+.build{background:var(--white);border-block:1px solid var(--line);scroll-margin-top:90px}
+.bgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(22px,4vw,60px);align-items:start;margin-top:30px}
+.bviz{position:sticky;top:112px;text-align:center}
+.bviz svg{width:100%;max-width:400px;height:auto;display:block;margin:0 auto;overflow:visible}
+.bviz .wd{cursor:default;transition:opacity .2s}.bviz.pick .wd{cursor:pointer}.bviz.pick .wd:hover polygon{opacity:.85}
+.bviz .cap{font:500 italic 21px/1.35 "Cormorant Garamond",serif;color:var(--rose);margin-top:10px;min-height:30px}
+.ribbon{display:flex;justify-content:space-between;position:relative;margin:0 0 26px;padding:0;list-style:none}
+.ribbon::before{content:"";position:absolute;left:18px;right:18px;top:17px;height:1px;background:var(--line)}
+.ribbon li{position:relative;text-align:center;flex:1}
+.ribbon button{background:none;border:0;padding:0;cursor:pointer;color:var(--mute);font:700 12px Lato,system-ui,sans-serif;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:5px;margin:0 auto;min-height:44px}
+.ribbon button:disabled{cursor:default}
+.ribbon .hx{width:34px;height:34px;display:grid;place-items:center;background:var(--white);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);box-shadow:inset 0 0 0 40px var(--line);font:600 16px "Cormorant Garamond",Georgia,serif;color:var(--mute)}
+.ribbon .hx span{width:30px;height:30px;display:grid;place-items:center;background:var(--white);clip-path:inherit;line-height:1;overflow:hidden}.ribbon li{display:flex;justify-content:center;align-items:flex-start}.ribbon button{height:56px;justify-content:flex-start}.ribbon .hx{flex:none}
+.ribbon .ok .hx{box-shadow:inset 0 0 0 40px var(--red)}.ribbon .ok .hx span{background:var(--red);color:#fff}
+.ribbon .cur .hx{box-shadow:inset 0 0 0 40px var(--red)}.ribbon .cur button{color:var(--red)}
+.stage2{min-height:420px}.stage2.anim{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.q{font:600 clamp(28px,3vw,38px)/1.12 "Cormorant Garamond",serif;margin:0 0 6px}
+.hint{color:var(--mute);margin:0 0 18px}
+.bellpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bellpick button,.big2 button{display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .2s,background .2s}
+.bellpick button:hover,.big2 button:hover{border-color:var(--red);transform:translateY(-2px)}
+.bellpick button[aria-pressed=true],.big2 button[aria-pressed=true]{border-color:var(--red);background:var(--blush)}
+.bellpick b,.big2 b{display:block;font:600 21px/1.15 "Cormorant Garamond",serif}.bellpick small,.big2 small{color:var(--mute);font-size:14px;line-height:1.35;display:block}
+.bellpick svg{flex:none}
+.chipsrow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.chipsrow button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #dccabd;background:var(--white);font:15px Lato,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.chipsrow button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gtag{position:relative;background:#fffaf2;border:1px solid #e2cdbd;border-radius:10px 28px 28px 10px;padding:26px 26px 22px 64px;margin:6px 0 22px;box-shadow:0 18px 30px -24px rgba(90,30,20,.5);transform:rotate(-1.2deg)}
+.gtag::before{content:"";position:absolute;left:22px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px solid var(--rose);background:var(--paper)}
+.gtag::after{content:"";position:absolute;left:-60px;top:50%;width:84px;height:2px;background:var(--red);transform:rotate(-8deg)}
+.gtag label{display:flex;align-items:baseline;gap:14px;font:500 italic 22px "Cormorant Garamond",serif;color:var(--rose)}
+.gtag label+label{margin-top:6px}
+.gtag input{flex:1;border:0;border-bottom:1px dashed #d7bfae;border-radius:0;background:transparent;font:600 28px "Cormorant Garamond",serif;color:var(--red);padding:4px 2px;min-height:46px;margin:0}
+.gtag input:focus{outline:none;border-bottom-color:var(--red)}
+.datebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.datebox input{max-width:240px;margin:0}
+.days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:20px 0 10px}
+.days7 div{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 4px;animation:rise .4s both}
+.days7 b{display:block;font:600 22px "Cormorant Garamond",Georgia,serif;color:var(--red)}.days7 small{font-size:12px;color:var(--mute);line-height:1.25;display:block}
+.days7 div:last-child{background:var(--red);border-color:var(--red)}.days7 div:last-child b,.days7 div:last-child small{color:#fff}
+.tip{font-size:14.5px;color:var(--mute);background:var(--paper);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 10px 10px 0}
+.catgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.catgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 6px;border-radius:16px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font:inherit;color:var(--ink);min-height:104px;position:relative;transition:transform .15s,border-color .15s}
+.catgrid button:hover:not(:disabled){border-color:var(--red);transform:translateY(-2px)}
+.catgrid button:disabled{opacity:.38;cursor:not-allowed}
+.catgrid b{font-size:14px;line-height:1.2}.catgrid small{font-size:12px;color:var(--mute);line-height:1.25}
+.catgrid .plus{position:absolute;top:6px;right:6px;font:700 10px Lato,system-ui,sans-serif;letter-spacing:.04em;color:var(--red-d);background:var(--blush);padding:2px 6px;border-radius:99px}
+.catgrid .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.meter{display:flex;gap:4px;margin:16px 0 4px}.meter i{flex:1;height:8px;border-radius:9px;background:var(--line);transition:background .3s}.meter i.on{background:var(--red)}
+.mrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tools button{min-height:44px}
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700}.dhead span{font:600 30px "Cormorant Garamond",Georgia,serif;color:var(--red)}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.big2 button{flex-direction:column;align-items:flex-start;padding:18px}
+.letter{background:#fffaf2;border:1px solid #e2cdbd;border-radius:6px;padding:24px 26px;font:500 20px/1.5 "Cormorant Garamond",serif;color:#4a2b25;box-shadow:0 18px 30px -24px rgba(90,30,20,.5);margin-bottom:20px}
+.letter ol{margin:8px 0;padding-left:22px}.letter em{color:var(--red);font-style:italic}
+.bnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;align-items:center}
+.berr{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:10px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.9}}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}.bviz{position:relative;top:0}.bviz svg{max-width:270px}.ribbon button small{display:none}}
+@media(max-width:520px){.bellpick,.big2{grid-template-columns:1fr}.catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.days7{grid-template-columns:repeat(4,minmax(0,1fr))}.gtag{padding-left:52px}.gtag input{font-size:24px}}
+</style>
+<div class="band build" id="builder"><div class="wrap">
+ <div class="center"><svg class="orn"><use href="#orn"/></svg><h2>Build your <em>Bell</em></h2><p class="lede">Six little steps. Choose a Bell, write the gift tag, pick the day it arrives, then fill the drawers yourself.</p></div>
+ <div class="bgrid">
+  <div class="bviz" id="bviz"><div id="vizsvg"></div><div class="cap" id="vizcap"></div></div>
+  <div><ol class="ribbon" id="ribbon"></ol><div id="bstage"></div></div>
+ </div>
+</div></div>
+
+<style>
+.week7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:34px}
+.week7 div{text-align:center}.week7 span{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border-radius:50%;border:1px solid var(--rose);font:600 24px "Cormorant Garamond",Georgia,serif;color:var(--red)}
+.week7 div:last-child span{background:var(--red);color:#fff;border-color:var(--red)}.week7 p{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:760px){.week7{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:36px}
+.three h3{margin:.2em 0 .3em}.three p{color:var(--mute)}.three .k{font:500 italic 34px "Cormorant Garamond",Georgia,serif;color:var(--red)}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+</style>
+<div class="band" style="background:var(--white);border-block:1px solid var(--line)"><div class="wrap center">
+ <svg class="orn"><use href="#orn"/></svg>
+ <h2>A week of being thought of</h2>
+ <p class="lede">Most gifts are over in a minute. A KAYO BELL is opened one drawer at a time, so the excitement lasts all week.</p>
+ <div class="week7"><div><span>1</span><p>A note in your words</p></div><div><span>2</span><p>A favourite treat</p></div><div><span>3</span><p>A little self-care</p></div><div><span>4</span><p>A shared memory</p></div><div><span>5</span><p>Something to wear</p></div><div><span>6</span><p>A quiet luxury</p></div><div><span>7</span><p>The big surprise</p></div></div>
+ <p style="font-size:13.5px;color:var(--mute);margin-top:22px">An example week. Every Bell is curated for the person receiving it.</p>
+</div></div>
+
+
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.bell{text-decoration:none;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .2s,transform .2s}
+.bell:hover{border-color:var(--red);transform:translateY(-3px)}
+.bell .pic{aspect-ratio:5/4;display:grid;place-items:center}.bell .pic svg{width:62%;height:auto}
+.bell .txt{padding:18px 22px 24px}.bell h3{margin:10px 0 4px}.bell p{margin:0;color:var(--mute);font-size:16px}
+</style>
+<div class="band" style="background:var(--white);border-block:1px solid var(--line)"><div class="wrap">
+ <div class="center"><h2>The launch Bells</h2><p class="lede">Three collections to begin with, each with its own character.</p></div>
+ <div class="grid3" id="homeBells" style="margin-top:34px"></div>
+</div></div>
+
+<style>
+.cust{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;background:var(--blush);border-radius:28px;padding:clamp(28px,5vw,60px)}
+.qs{display:flex;flex-wrap:wrap;gap:8px}.qs span{background:var(--white);border-radius:999px;padding:9px 15px;font-size:15px;color:var(--rose)}
+@media(max-width:820px){.cust{grid-template-columns:1fr}}
+</style>
+
+
+<style>
+.signup{background:var(--red);color:#fff4ec;text-align:center}
+.signup h2{color:#fff8f2}.signup p{color:#f3cfc8}
+.signup form{display:flex;gap:10px;max-width:560px;margin:22px auto 0;flex-wrap:wrap}
+.signup input{flex:1 1 260px;min-height:50px;border-radius:999px;border:0;padding:0 20px;font:16px Lato,system-ui,sans-serif;background:#fffaf5;color:var(--ink)}
+.signup .btn{background:#fff8f2;color:var(--red)}.signup .btn:hover{background:var(--blush)}
+.signup small{display:block;margin-top:12px;color:#f0c3bd}.signup small a{color:#fff}
+</style>
+<div class="band signup"><div class="wrap">
+ <h2>Be the first to open one</h2>
+ <p>We're preparing our first Bells. Leave your email and we'll tell you the moment orders open.</p>
+ <form id="qform" novalidate><label class="sr" for="qemail" style="position:absolute;left:-9999px">Email</label><input id="qemail" name="email" type="email" autocomplete="email" placeholder="Your email address"><button class="btn" type="submit">Notify me</button></form>
+ <small id="qmsg" role="status">Only launch news, nothing else. <a href="#privacy">Privacy</a></small>
+</div></div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section data-view="how" hidden>
+<style>
+.doors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:34px 0 24px}
+.doors button{aspect-ratio:3/4;border-radius:16px;border:1px solid var(--rose);background:var(--white);cursor:pointer;font:600 34px "Cormorant Garamond",Georgia,serif;color:var(--red);position:relative;transition:background .25s,color .25s,transform .25s}
+.doors button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-4px)}
+.doors button:last-child::after{content:"lid";position:absolute;bottom:8px;left:0;right:0;font:700 11px Lato,system-ui,sans-serif;letter-spacing:.08em;color:var(--mute)}
+.doors button:last-child[aria-pressed=true]::after{color:#ffd9d4}
+.peek{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-height:150px;max-width:640px;margin:0 auto;text-align:center}
+.peek small{color:var(--mute)}.peek h3{margin:.2em 0}.peek p{color:var(--mute);margin:0}
+@media(max-width:640px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.doors button{aspect-ratio:1/1;font-size:28px}.doors button:last-child::after{bottom:3px}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
+.steps div{border-top:1px solid var(--rose);padding-top:16px}.steps b{display:block;font:600 23px "Cormorant Garamond",Georgia,serif;margin-bottom:6px}.steps p{color:var(--mute);font-size:16px}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="wrap">
+ <div class="center"><h1>Seven compartments. <em>One a day.</em></h1><p class="lede">Each Bell is a six-sided box, about 10 inches tall. Six drawers wrap around the sides, and the seventh surprise is hidden under the lid. Tap a day to peek inside.</p></div>
+ <div class="doors" id="doors" role="group" aria-label="Choose a day"></div>
+ <div class="peek" id="peek" aria-live="polite"></div>
+ <p class="center" style="font-size:13.5px;color:var(--mute);margin-top:14px">An example week from a Birthday Bell.</p>
+</div></div>
+<div class="band" style="background:var(--white);border-block:1px solid var(--line)"><div class="wrap">
+ <h2>From your idea to their seventh morning</h2>
+ <div class="steps">
+  <div><b>1. You enquire</b><p>Choose a Bell or answer the Custom Bell questions. It takes about five minutes.</p></div>
+  <div><b>2. We curate and quote</b><p>We read every answer ourselves, plan seven gifts and send a clear quote.</p></div>
+  <div><b>3. You approve</b><p>Change anything you like. You pay only once you're happy.</p></div>
+  <div><b>4. We make and deliver</b><p>Your box is assembled by hand and sent to arrive before day one.</p></div>
+ </div>
+ <p class="lede" style="margin-top:26px">Prices depend on what goes into the compartments, the packaging and delivery, so every Bell gets its own quote.</p>
+ <a class="btn b-red" href="#build">Start a Custom Bell</a>
+</div></div>
+</section>
+
+<!-- ================= BELLS ================= -->
+<section data-view="bells" hidden>
+<div class="band"><div class="wrap">
+ <div class="center"><h1>The Bells</h1><p class="lede">Choose a starting point. Whichever you pick, we personalise every compartment for your person.</p></div>
+ <div class="grid3" id="allBells" style="margin-top:36px"></div>
+ <div class="center" style="margin-top:48px"><h3>Coming later</h3><p style="color:var(--mute)">Christmas Bell · Corporate Bell · Festival Bell</p><p style="color:var(--mute)">Planning a corporate or festive order? <a href="#contact">Tell us about it</a>.</p></div>
+</div></div>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section data-view="bell" hidden>
+<style>
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.prod .pic{border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center;position:sticky;top:110px}.prod .pic svg{width:62%;height:auto}
+@media(max-width:820px){.prod{grid-template-columns:1fr}.prod .pic{position:relative;top:0}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.facts div{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}.facts b{display:block;font:600 20px "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.week{list-style:none;padding:0;margin:14px 0}.week li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.week b{font:600 19px "Cormorant Garamond",Georgia,serif;color:var(--red)}
+.back{display:inline-block;margin-bottom:18px;color:var(--mute);text-decoration:none}
+</style>
+<div class="band"><div class="wrap"><a class="back" href="#bells">← All Bells</a><div class="prod" id="prod"></div></div></div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section data-view="story" hidden>
+<style>.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.story .lg{background:var(--white);border:1px solid var(--line);border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center}.story .lg img{width:64%;height:auto}
+blockquote{font:500 italic clamp(26px,2.8vw,34px)/1.25 "Cormorant Garamond",serif;color:var(--red);margin:0 0 22px}
+@media(max-width:820px){.story{grid-template-columns:1fr}}</style>
+<div class="band"><div class="wrap story">
+ <div class="lg"><img src="logo-full.png" alt="KAYO BELL. Little things, beautifully kept." width="408" height="480" loading="lazy"></div>
+ <div>
+  <h1>Our story</h1>
+  <blockquote>"We believe gifting should be more than a single moment. It should be an experience people remember."</blockquote>
+  <p>KAYO BELL is named after Kayo and Snow Bell, the two cats who were there from the very first sketch. Cats understand anticipation: the waiting is half the joy.</p>
+  <p>We started with a simple question. Why does the excitement of a gift last only as long as the wrapping paper? So we designed a box with seven compartments, and a week of reasons for someone to feel remembered.</p>
+  <p>We're a small, new brand. Every Bell is planned by us, reading your answers ourselves, and put together by hand. We'll always tell you honestly what's ready and what's still being made.</p>
+  <a class="btn b-red" href="#build">Make someone's week</a>
+ </div>
+</div></div>
+</section>
+
+<!-- ================= NOTIFY ================= -->
+<section data-view="notify" hidden>
+<div class="band"><div class="wrap formwrap">
+ <h1 class="center">Be first to know</h1>
+ <p class="lede center" style="margin-inline:auto">We're preparing our first Bells. Leave your details and we'll tell you as soon as orders open, and nothing else.</p>
+ <form id="nform" novalidate style="margin-top:26px">
+  <div class="row2"><label class="f">Your name<input name="name" autocomplete="name"></label><label class="f">Email<input name="email" type="email" autocomplete="email"></label></div>
+  <label class="f">Which Bell interests you most? <span class="o">(optional)</span><select name="bell"><option value="">Any of them</option><option>Birthday Bell</option><option>Anniversary Bell</option><option>Love Bell</option><option>Custom Bell</option><option>Christmas Bell</option><option>Corporate Bell</option></select></label>
+  <label class="f">Phone or WhatsApp <span class="o">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+  <label class="chk"><input type="checkbox" name="consent"><span>I'm happy for KAYO BELL to email me about launches. I can ask to be removed at any time. <a href="#privacy">Privacy</a></span></label>
+  <div class="err" role="alert"></div><button class="btn b-red" type="submit">Notify me</button>
+ </form>
+ <div class="done" id="ndone" hidden></div>
+</div></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section data-view="contact" hidden>
+<style>.ctg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px)}@media(max-width:820px){.ctg{grid-template-columns:1fr}}.ig{display:flex;gap:12px;align-items:center;padding:18px;border-radius:18px;background:var(--white);border:1px solid var(--line);text-decoration:none;margin:18px 0;color:var(--ink)}</style>
+<div class="band"><div class="wrap ctg">
+ <div><h1>Say hello</h1><p class="lede">Questions, corporate gifting, brand collaborations, or an idea for someone special: we read every message.</p>
+  <a class="ig" href="https://www.instagram.com/kayo_bells/"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--red)"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span><b>@kayo_bells</b><br><span style="color:var(--mute)">Message us on Instagram</span></span></a></div>
+ <div><form id="kform" novalidate>
+  <div class="row2"><label class="f">Your name<input name="name" autocomplete="name"></label><label class="f">Email<input name="email" type="email" autocomplete="email"></label></div>
+  <label class="f">What's it about?<select name="topic"><option>A general question</option><option>Corporate gifting</option><option>Brand collaboration</option><option>Something else</option></select></label>
+  <div class="row2"><label class="f">Company <span class="o">(for corporate)</span><input name="company" autocomplete="organization"></label><label class="f">Number of boxes <span class="o">(approx.)</span><input name="qty" inputmode="numeric"></label></div>
+  <label class="f">Message<textarea name="message"></textarea></label>
+  <div class="err" role="alert"></div><button class="btn b-red" type="submit">Send message</button>
+ </form><div class="done" id="kdone" hidden></div></div>
+</div></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section data-view="faq" hidden>
+<style>details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font:600 22px "Cormorant Garamond",Georgia,serif;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--red);font-family:Lato}details[open] summary::after{content:"–"}details p{color:var(--mute);max-width:65ch}</style>
+<div class="band"><div class="wrap formwrap" id="faqs"><h1 class="center">Questions</h1></div></div>
+</section>
+
+<!-- ================= LEGAL ================= -->
+<section data-view="privacy" hidden><div class="band"><div class="wrap formwrap">
+ <span class="pill">Draft: to be reviewed before launch</span><h1 style="font-size:46px;margin-top:14px">Privacy policy</h1>
+ <p><b>What we collect.</b> The details you give us in our forms: your name, email, optional phone number, and for a Custom Bell, the information about the recipient and occasion you choose to share.</p>
+ <p><b>Why.</b> To reply to you, prepare your quote, curate your Bell and, if you agreed, tell you when orders open. We may look at answers in aggregate (for example, which occasions are most popular) to plan our collections.</p>
+ <p><b>What we don't do.</b> We don't sell your information or share it, except where needed to make and deliver your order (for example, a courier needs an address).</p>
+ <p><b>About the recipient.</b> Please share only what you're comfortable with, and nothing sensitive beyond allergies we need to avoid.</p>
+ <p><b>Your choices.</b> Ask us to see, correct or delete your details at any time by messaging @kayo_bells on Instagram.</p>
+</div></div></section>
+<section data-view="terms" hidden><div class="band"><div class="wrap formwrap">
+ <span class="pill">Draft: to be reviewed before launch</span><h1 style="font-size:46px;margin-top:14px">Terms</h1>
+ <p><b>Enquiries, not orders.</b> Submitting a form is an enquiry. It doesn't commit you to buy, or us to a price.</p>
+ <p><b>Quotes.</b> Every Bell is quoted individually, based on its contents, packaging, personalisation and delivery. An order is confirmed only when you approve a quote and pay.</p>
+ <p><b>Availability.</b> Our box and collections are in development. Pictures are illustrations; exact products depend on availability and your preferences.</p>
+ <p><b>Delivery, changes and refunds.</b> These will be set out in your quote before you pay.</p>
+</div></div></section>
+
+<!-- ================= INBOX ================= -->
+<section data-view="inbox" hidden>
+<style>.kpis{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.kpis div{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px 18px}.kpis b{display:block;font:600 34px "Cormorant Garamond",Georgia,serif}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute)}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}</style>
+<div class="band"><div class="wrap"><h1>Enquiries</h1><p class="lede">Everything submitted through the site. Only you can see this data.</p><div id="inbox">Loading…</div></div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--white);border-top:1px solid var(--line);padding:54px max(5vw,18px) 30px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:30px;align-items:start}
+footer img{height:130px;width:auto;display:block;margin-bottom:8px}
+footer a{text-decoration:none;display:block;padding:5px 0;color:var(--ink)}footer a:hover{color:var(--red)}
+footer p{color:var(--mute);font-size:15px}
+footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:13.5px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="wrap">
+ <div><img src="logo-full.png" alt="KAYO BELL. Little things, beautifully kept." width="110" height="130" loading="lazy"><p>Seven-day gifting, curated by hand in India.</p><a href="https://www.instagram.com/kayo_bells/" style="color:var(--red)">Instagram @kayo_bells</a></div>
+ <div><a href="#bells">The Bells</a><a href="#how">How it works</a><a href="#build">Build your Bell</a><a href="#notify">Notify me</a></div>
+ <div><a href="#story">Our story</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div>
+ <small>© 2026 KAYO BELL. Boxes shown are illustrations; every Bell is curated to order.</small>
+</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- the flat box illustration ---------- */
+const PAL={
+ brand:{f:'#fffaf4',l:'#f4e7dc',r:'#ead9cc',lid:'#fffdf9',lidL:'#f1e2d6',lidR:'#e8d5c7',ink:'#834e43',num:'#9b1d20',rib:'#9b1d20',bg:'#fbf6f0'},
+ birthday:{f:'#fdf1d2',l:'#f6e4b8',r:'#efd9a6',lid:'#fff7e2',lidL:'#f6e6bd',lidR:'#efdcae',ink:'#834e43',num:'#9b1d20',rib:'#9b1d20',bg:'#fdf6e6'},
+ anniversary:{f:'#9b1d20',l:'#86171a',r:'#741316',lid:'#a8282b',lidL:'#8f1c1f',lidR:'#7d1619',ink:'#f2d9c4',num:'#fff4ea',rib:'#f6e3b4',bg:'#f6e8e2'},
+ love:{f:'#f8dfe0',l:'#f2cfd1',r:'#ebc1c4',lid:'#fbe9ea',lidL:'#f3d5d7',lidR:'#ecc7ca',ink:'#834e43',num:'#9b1d20',rib:'#9b1d20',bg:'#fbeeee'}
+};
+function hexBox(p,interactive){
+ const sw=1.6,L=45,FL=125,FR=295,R=375,o=8;
+ const pts=a=>a.map(q=>q.join(',')).join(' ');
+ const bt=158,bb=440; // body top/bottom at front
+ const face=(x1,y1,x2,y2,fill)=>`<polygon points="${pts([[x1,y1],[x2,y2],[x2,y2+(bb-bt)],[x1,y1+(bb-bt)]])}" fill="${fill}" stroke="${p.ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+ const drawer=(x1,y1,x2,y2,n,k)=>{const ix=(x2-x1)*.16,iy=(y2-y1)*.16;const a=[x1+ix,y1+iy+36],b=[x2-ix,y2-iy+36],c=[x2-ix,y2-iy+(bb-bt)-30],d=[x1+ix,y1+iy+(bb-bt)-30];
+  const cx=(a[0]+b[0]+c[0]+d[0])/4,cy=(a[1]+b[1]+c[1]+d[1])/4,s=k;
+  return `<polygon points="${pts([a,b,c,d])}" fill="none" stroke="${p.ink}" stroke-width="1.2" opacity=".9"/><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="56" fill="${p.num}" transform="scale(${s},1)" transform-origin="${cx}px ${cy}px">${n}</text><ellipse cx="${cx}" cy="${d[1]-25}" rx="${9*s}" ry="5" fill="none" stroke="${p.ink}" stroke-width="1.4"/>`};
+ const body=face(L,bt-o,FL,bt,p.l)+face(FL,bt,FR,bt,p.f)+face(FR,bt,R,bt-o,p.r)
+  +drawer(L,bt-o,FL,bt,1,.5)+drawer(FL,bt,FR,bt,2,1)+drawer(FR,bt,R,bt-o,3,.5);
+ // opening (visible when lid lifts) and day 7
+ const top=pts([[L,bt-o],[FL,bt],[FR,bt],[R,bt-o],[FR,bt-2*o-6],[FL,bt-2*o-6]]);
+ const inside=`<polygon points="${top}" fill="#5a1a14" stroke="${p.ink}" stroke-width="${sw}"/><g class="glow"><ellipse cx="210" cy="120" rx="120" ry="70" fill="url(#gl)"/><text x="210" y="158" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="34" fill="#fff1d6">7</text></g>`;
+ // lid
+ const lt=126,lb=162,LL=37,LFL=122,LFR=298,LR=383;
+ const lface=(x1,y1,x2,y2,fill)=>`<polygon points="${pts([[x1,y1],[x2,y2],[x2,y2+(lb-lt)],[x1,y1+(lb-lt)]])}" fill="${fill}" stroke="${p.ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+ const ltop=pts([[LL,lt-o],[LFL,lt],[LFR,lt],[LR,lt-o],[LFR,lt-2*o-6],[LFL,lt-2*o-6]]);
+ const band=`<path d="M${LL} ${lt-o+18}L${LFL} ${lt+18}L${LFR} ${lt+18}L${LR} ${lt-o+18}" fill="none" stroke="${p.rib}" stroke-width="7"/>`;
+ const bow=`<g transform="translate(210,${lt-12})"><path d="M0 0C-24-30-66-30-60-6-55 10-22 8 0 0Z" fill="${p.rib}" stroke="${p.ink}" stroke-width="1"/><path d="M0 0C24-30 66-30 60-6 55 10 22 8 0 0Z" fill="${p.rib}" stroke="${p.ink}" stroke-width="1"/><path d="M-3 4-24 40-14 43-1 10ZM3 4 24 40 14 43 1 10Z" fill="${p.rib}" stroke="${p.ink}" stroke-width="1"/><ellipse rx="10" ry="8" fill="${p.rib}" stroke="${p.ink}" stroke-width="1"/></g>`;
+ const lid=`<g class="lid" style="transform-box:fill-box;transform-origin:50% 100%">${lface(LL,lt-o,LFL,lt,p.lidL)}${lface(LFL,lt,LFR,lt,p.lid)}${lface(LFR,lt,LR,lt-o,p.lidR)}<polygon points="${ltop}" fill="${p.lid}" stroke="${p.ink}" stroke-width="${sw}" stroke-linejoin="round"/>${band}${bow}</g>`;
+ const shadow=`<ellipse cx="210" cy="446" rx="190" ry="14" fill="#834e43" opacity=".12"/>`;
+ return `<svg viewBox="0 40 420 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A six-sided gift box with numbered drawers and a red bow on the lid"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient></defs>${shadow}${body}${interactive?inside:''}${lid}</svg>`;
+}
+
+/* ---------- data ---------- */
+const BELLS=[
+ {id:'birthday',name:'Birthday Bell',pal:'birthday',line:'A week-long countdown to their big day.',
+  desc:'Seven mornings of celebration that build to the birthday itself. Bright and full of their favourite things, with the biggest surprise saved for the lid on day seven.',
+  week:['A handwritten letter to open the week','Their favourite treat','Something for a little self-care','A keepsake from a memory you share','An accessory picked for their style','A small luxury they would never buy themselves','The birthday surprise, under the lid']},
+ {id:'anniversary',name:'Anniversary Bell',pal:'anniversary',line:'Seven days, seven chapters of your story.',
+  desc:'A romantic week that retells your story together: where you met, the jokes only you two understand, and a final surprise that looks forward to the years ahead.',
+  week:['A note about the day you met','A small framed photograph','Something for the two of you to share','An inside joke, made real','A fragrance or a scented ritual','A love letter in your words','The anniversary gift, under the lid']},
+ {id:'love',name:'Love Bell',pal:'love',line:'For Valentine\'s week, or any week you mean it.',
+  desc:'Soft, sweet and a little daring. For showing someone how much they matter, whether it\'s Valentine\'s week or a perfectly ordinary Tuesday.',
+  week:['Seven reasons, written by you','Chocolates they love','A small piece to wear','A playlist card made for them','Something cosy for a slow evening','A date night, planned and inside the drawer','The final surprise, under the lid']}
+];
+const CATS=[
+ {n:'Birthday Bell',s:'A countdown to their day',h:'#build-birthday',c:'#fdf1d2'},
+ {n:'Anniversary Bell',s:'Seven chapters of your story',h:'#build-anniversary',c:'#9b1d20'},
+ {n:'Love Bell',s:'For Valentine\'s or any week',h:'#build-love',c:'#f8dfe0'},
+ {n:'Custom Bell',s:'Designed around them',h:'#build-custom',c:'#fffaf4'},
+ {n:'Christmas Bell',s:'Coming later',h:'#notify',c:'#f4e7dc',soon:1},
+ {n:'Corporate Bell',s:'Coming later',h:'#contact',c:'#ead9cc',soon:1}
+];
+const DAYS=[['A handwritten letter','Day one begins with your words: a letter that sets the tone for the week.'],['Their favourite treat','Chocolates, sweets or a snack they can\'t resist, chosen from what you told us.'],['A little self-care','A skincare treat or a calming ritual, matched to what they already love.'],['A shared memory','A printed photo or keepsake that brings back a moment only you two know.'],['Something to wear','A small accessory picked for their style and favourite colours.'],['A quiet luxury','Something they\'d never buy themselves: a fragrance, a candle, a beautiful notebook.'],['The surprise under the lid','On day seven they lift the lid for the biggest surprise of the week.']];
+const FAQ=[['How does a KAYO BELL work?','It\'s a six-sided box with seven compartments: six drawers around the sides and one under the lid. The recipient opens one a day for seven days, and each holds a gift chosen for them.'],['How big is the box?','About 10 inches tall, with compartments large enough for real gifts, not just trinkets. The final design is still being refined.'],['Can I order now?','We\'re taking enquiries and preparing our first Bells. Build your Bell to send a request, or sign up to be notified, and we\'ll come back to you personally.'],['How much does a Bell cost?','It depends on what goes into the seven compartments, the packaging and delivery. You tell us your budget, and we send a clear quote before you pay anything.'],['Can I choose what goes inside?','Yes. Yes. Build your Bell lets you choose the kind of gift for each drawer, and we pick the exact gifts and show you the plan before you pay.'],['Do you deliver across India?','We plan to deliver across India. Your delivery date and cost will be confirmed in your quote, timed so the box arrives before day one.'],['What about allergies?','Tell us in the Custom Bell form and we\'ll avoid those ingredients and products entirely.'],['Do you do corporate gifting?','A Corporate Bell is on the way. If you\'re planning gifts for a team or clients, message us through the contact page.']];
+
+/* ---------- hero box ---------- */
+const hb=$('#heroBox'),bb=$('#boxbtn');
+bb.innerHTML=hexBox(PAL.brand,true);
+$('#cats').innerHTML=CATS.map(c=>`<li><a href="${c.h}" class="${c.soon?'soon':''}" tabindex="-1"><span class="sw" style="background:${c.c};border:1px solid #e3d2c6">${hexMini(c.c)}</span><span><b>${c.n}</b><small>${c.s}</small></span></a></li>`).join('');
+function hexMini(c){const dark=c==='#9b1d20';return `<svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 4h10l5 8-5 8H7L2 12z" fill="none" stroke="${dark?'#f6e3b4':'#9b1d20'}" stroke-width="1.4"/></svg>`}
+function setOpen(o){hb.classList.toggle('open',o);bb.setAttribute('aria-expanded',o);$$('#cats a').forEach(a=>a.tabIndex=o?0:-1);if(o)setTimeout(()=>{const f=$('#cats a');if(f&&matchMedia('(max-width:980px)').matches)f.scrollIntoView({block:'nearest',behavior:'smooth'})},350)}
+bb.onclick=()=>setOpen(bb.getAttribute('aria-expanded')!=='true');
+$('#closeBox').onclick=()=>{setOpen(false);bb.focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hb.classList.contains('open'))setOpen(false)});
+
+/* ---------- bells ---------- */
+const card=b=>`<a class="bell" href="#bell-${b.id}"><div class="pic" style="background:${PAL[b.pal].bg}">${hexBox(PAL[b.pal],false)}</div><div class="txt"><span class="pill">Taking enquiries</span><h3>${b.name}</h3><p>${b.line}</p></div></a>`;
+$('#homeBells').innerHTML=BELLS.map(card).join('');$('#allBells').innerHTML=BELLS.map(card).join('');
+function showBell(id){const b=BELLS.find(x=>x.id===id)||BELLS[0];
+ $('#prod').innerHTML=`<div class="pic" style="background:${PAL[b.pal].bg}">${hexBox(PAL[b.pal],false)}</div><div><span class="pill">Taking enquiries</span><h1 style="margin-top:12px">${b.name}</h1><p class="lede">${b.desc}</p>
+ <div class="facts"><div><b>7</b>compartments</div><div><b>~10 in</b>tall, six-sided</div><div><b>Made to order</b>after your quote</div></div>
+ <h3>An example week</h3><ol class="week">${b.week.map((w,i)=>`<li><b>Day ${i+1}</b><span>${w}</span></li>`).join('')}</ol>
+ <p style="color:var(--mute);font-size:15px">An illustration of what a ${b.name} can hold. Your seven gifts are chosen around your person and budget, and the box design is still being finalised.</p>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn b-red" href="#build-${b.id}">Build this Bell</a><a class="btn b-line" href="#notify" id="pNot">Notify me</a></div></div>`;
+ $('#pNot').onclick=()=>setTimeout(()=>{$('#nform [name=bell]').value=b.name},0);
+}
+
+/* ---------- how ---------- */
+let day=0;
+$('#doors').innerHTML=DAYS.map((d,i)=>`<button type="button" aria-label="Day ${i+1}: ${d[0]}">${i+1}</button>`).join('');
+function setDay(i){day=i;$$('#doors button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#peek').innerHTML=`<small>Day ${i+1} of 7${i===6?' · under the lid':' · drawer '+(i+1)}</small><h3>${DAYS[i][0]}</h3><p>${DAYS[i][1]}</p>`}
+$$('#doors button').forEach((b,i)=>b.onclick=()=>setDay(i));setDay(0);
+
+/* ---------- storage ---------- */
+const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+const useCap=n=>(async()=>{try{return window.claude&&window.claude.use?await withTimeout(window.claude.use(n),10000):null}catch(e){return null}})();
+const dbP=useCap('db'),userP=useCap('user');
+let busy=Promise.resolve();
+function save(kind,data){busy=busy.then(async()=>{const db=await dbP,user=await userP;if(!db||!user)return'off';
+ try{const id=await user.id();const ref=db.doc('enquiries/'+id);const s=await ref.get();const prev=s.exists?(s.data().items||[]):[];
+  await ref.set({items:[...prev,{kind,at:new Date().toISOString(),...data}]});return'ok'}catch(e){return'err'}});return busy}
+const okIcon=`<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#f6dfdc"/><path d="M30 50l12 12 24-27" fill="none" stroke="#9b1d20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const doneHTML=(res,title,msg)=>res==='ok'?`${okIcon}<h2>${title}</h2><p class="lede" style="margin:0 auto">${msg}</p>`:`<h2>We couldn't send that from here</h2><p class="lede" style="margin:0 auto">This preview isn't connected to our inbox for you yet. Please message us on Instagram at <a href="https://www.instagram.com/kayo_bells/">@kayo_bells</a> and we'll reply personally.</p>`;
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function simpleForm(form,done,kind,title,msg){form.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form)),er=$('.err',form);
+ if(!d.name?.trim())return er.textContent='Please add your name.';if(!validEmail(d.email||''))return er.textContent='Please check your email address.';
+ if(form.message&&!d.message?.trim())return er.textContent='Please write a short message.';if(form.consent&&!form.consent.checked)return er.textContent='Please tick the box so we can email you.';
+ er.textContent='';const btn=$('button[type=submit]',form);btn.disabled=true;btn.textContent='Sending…';delete d.consent;
+ const res=await save(kind,d);form.hidden=true;done.hidden=false;done.innerHTML=doneHTML(res,title,msg)})}
+simpleForm($('#nform'),$('#ndone'),'notify','You\'re on the list','We\'ll email you as soon as orders open. Only that, nothing else.');
+simpleForm($('#kform'),$('#kdone'),'contact','Message received','Thank you. We read every message ourselves and will reply soon.');
+$('#qform').addEventListener('submit',async e=>{e.preventDefault();const v=$('#qemail').value.trim(),m=$('#qmsg');if(!validEmail(v)){m.textContent='Please check your email address.';return}
+ m.textContent='Sending…';const res=await save('notify',{email:v,name:'',bell:'',source:'home'});
+ m.innerHTML=res==='ok'?'Thank you. You\'re on the list.':'We couldn\'t send that from here. Please message us on Instagram at <a href="https://www.instagram.com/kayo_bells/">@kayo_bells</a>.';if(res==='ok')$('#qemail').value=''});
+
+/* ---------- Build your Bell ---------- */
+const BELLP={
+ birthday:{n:'Birthday Bell',line:'A countdown to their big day',base:'#fdf1d2',ink:'#834e43',num:'#9b1d20',sel:'#9b1d20',occ:'Birthday'},
+ anniversary:{n:'Anniversary Bell',line:'Seven chapters of your story',base:'#9b1d20',ink:'#f2d9c4',num:'#fff4ea',sel:'#f6e3b4',occ:'Anniversary'},
+ love:{n:'Love Bell',line:'For Valentine\'s, or any week',base:'#f8dfe0',ink:'#834e43',num:'#9b1d20',sel:'#9b1d20',occ:'Love'},
+ custom:{n:'Custom Bell',line:'Any occasion, your way',base:'#fffaf4',ink:'#834e43',num:'#9b1d20',sel:'#9b1d20',occ:''}
+};
+const OCCS=['Graduation','New baby','Thank you','Get well soon','Farewell','Friendship','Christmas','Something else'];
+const RELS=['Partner','Best friend','Mum','Dad','Sister','Brother','Colleague','Someone special'];
+const GC=[
+ {id:'letter',n:'Handwritten letter',d:'Your words, on lovely paper',w:1,ic:'M3 6h18v12H3z M3 6l9 7 9-7'},
+ {id:'choc',n:'Chocolates & sweets',d:'A treat they can\'t resist',w:1,ic:'M5 4h14v16H5z M5 9.3h14 M5 14.6h14 M12 4v16'},
+ {id:'photo',n:'Photo keepsake',d:'Prints or a mini album',w:1,ic:'M4 4h16v16H4z M4 16l5-5 4 4 3-3 4 4'},
+ {id:'tea',n:'Tea or coffee',d:'A cosy little ritual',w:1,ic:'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M16 11h1.5a2 2 0 0 1 0 4H16 M8 3v3 M12 3v3'},
+ {id:'snack',n:'Snack surprise',d:'Crunchy, salty or sweet',w:1,ic:'M12 4a8 8 0 1 0 .01 0 M9 10h.01 M14 9h.01 M13 14h.01 M9 15h.01'},
+ {id:'stat',n:'Stationery',d:'A pretty notebook or pen',w:1,ic:'M4 20l4-1 11-11-3-3L5 16z M14 6l3 3'},
+ {id:'music',n:'Playlist card',d:'Songs picked just for them',w:1,ic:'M9 18V6l11-2v12 M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M14 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0'},
+ {id:'game',n:'Mini game',d:'A puzzle or a little game',w:1,ic:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z'},
+ {id:'skin',n:'Mini skincare',d:'Travel-size pampering',w:2,ic:'M9 3h6v3H9z M8 6h8v15H8z M8 11h8'},
+ {id:'candle',n:'Candle or scent',d:'A small scented moment',w:2,ic:'M9 10h6v11H9z M12 10V7 M12 2.5c1.6 1.6 1.6 3.5 0 3.5s-1.6-1.9 0-3.5'},
+ {id:'bath',n:'Bath & body',d:'A soak, a scrub or a balm',w:2,ic:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'},
+ {id:'acc',n:'Little accessory',d:'Clips, a keychain, a scrunchie',w:2,ic:'M12 12c-3-4-8-4-8 0s5 4 8 0z M12 12c3-4 8-4 8 0s-5 4-8 0z M11 12l-2 7 M13 12l2 7'}
+];
+const TINT=['#f6dfdc','#fdf1d2','#e8efe2','#e5edf4','#f1e4ee','#fbe6d4'];
+const FIN=[
+ {id:'keep',n:'Personalised keepsake',d:'Printed or engraved with their name',ic:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'},
+ {id:'frag',n:'Mini fragrance',d:'A small bottle of a lovely scent',ic:'M10 3h4v3h-4z M7 7h10v13H7z'},
+ {id:'jewel',n:'Fashion jewellery',d:'A pretty everyday piece',ic:'M7 4h10l3 5-8 11L4 9z M4 9h16'},
+ {id:'fav',n:'Their favourite thing',d:'Tell us what they love; we find it',ic:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z'}
+];
+const MAXPTS=9,MAXSAME=2,LEAD=10;
+const STN=['Bell','Tag','Date','Drawers','Finale','Seal'];
+const BUD2=['Under ₹3,000','₹3,000 – ₹5,000','₹5,000 – ₹8,000','Over ₹8,000','Not sure yet'];
+const fresh=()=>({bell:'',occasion:'',occOther:'',to:'',from:'',rel:'',date:'',occasionDate:'',drawers:[null,null,null,null,null,null],sel:0,fmode:'',fown:'',fcat:'',budget:'',email:'',phone:'',notes:'',consent:false,step:0,sealed:false});
+let B=fresh();try{const s=JSON.parse(localStorage.getItem('kb-build')||'null');if(s&&Array.isArray(s.drawers))B={...fresh(),...s,sealed:false}}catch(e){}
+const saveB=()=>{try{localStorage.setItem('kb-build',JSON.stringify(B))}catch(e){}};
+const ico=(d,s=24,c='#834e43')=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const gc=id=>GC.find(c=>c.id===id),gi=id=>GC.findIndex(c=>c.id===id);
+const pts=(skip=-1)=>B.drawers.reduce((s,id,i)=>s+(id&&i!==skip?gc(id).w:0),0);
+const allowed=(c,k)=>B.drawers.filter((id,i)=>id===c.id&&i!==k).length<MAXSAME&&pts(k)+c.w+B.drawers.filter((id,i)=>!id&&i!==k).length<=MAXPTS;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>d.toLocaleDateString('en-IN',o);
+const minDate=()=>addD(new Date(),LEAD);
+
+function viz(){const P=BELLP[B.bell||'custom'],R=158,r=60,rad=a=>a*Math.PI/180,V=(q,k)=>[q*Math.cos(rad(-90+60*k)),q*Math.sin(rad(-90+60*k))];
+ const pick=B.step===3&&!B.sealed;let s='';
+ for(let k=0;k<6;k++){const a=V(R,k),b=V(R,k+1),c=V(r,k+1),d=V(r,k);const id=B.drawers[k],cat=id&&gc(id);
+  const m=rad(-60+60*k),pt=q=>[q*Math.cos(m),q*Math.sin(m)];const [nx,ny]=pt(124),[ix,iy]=pt(90);
+  const fill=cat?TINT[gi(id)%TINT.length]:P.base,sel=pick&&k===B.sel;
+  s+=`<g class="wd" data-k="${k}" role="${pick?'button':'img'}" aria-label="Drawer ${k+1}${cat?': '+cat.n:''}" ${pick?'tabindex="0"':''}><polygon points="${[a,b,c,d].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${fill}" stroke="${sel?P.sel:P.ink}" stroke-width="${sel?4:1.5}" stroke-linejoin="round"/>
+  <text x="${nx.toFixed(1)}" y="${(ny+6).toFixed(1)}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="19" fill="${cat?'#834e43':P.num}">${k+1}</text>
+  ${cat?`<g transform="translate(${(ix-15).toFixed(1)},${(iy-15).toFixed(1)}) scale(1.25)"><path d="${cat.ic}" fill="none" stroke="#834e43" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>`:(sel?`<text x="${ix.toFixed(1)}" y="${(iy+8).toFixed(1)}" text-anchor="middle" font-size="24" fill="${P.sel}" font-family="Lato">+</text>`:'')}</g>`}
+ const hex=[0,1,2,3,4,5].map(k=>V(r,k).map(v=>v.toFixed(1)).join(',')).join(' ');
+ const f=B.fmode==='us'&&B.fcat?FIN.find(x=>x.id===B.fcat):null;
+ let mid=B.sealed?`<g transform="translate(0,-4)"><path d="M0 0C-16-22-46-22-42-4-38 8-16 6 0 0Z M0 0C16-22 46-22 42-4 38 8 16 6 0 0Z M-2 3-16 30-8 32-1 8Z M2 3 16 30 8 32 1 8Z" fill="#9b1d20" stroke="#7a1518" stroke-width="1"/><ellipse rx="8" ry="6" fill="#9b1d20" stroke="#7a1518"/></g>`
+  :f?`<g transform="translate(-15,-24) scale(1.25)"><path d="${f.ic}" fill="none" stroke="${P.num}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><text y="26" text-anchor="middle" font-family="Lato" font-size="10" fill="${P.num}" letter-spacing="1">DAY 7</text>`
+  :B.fmode==='own'?`<text y="2" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="20" fill="${P.num}">yours</text><text y="22" text-anchor="middle" font-family="Lato" font-size="10" fill="${P.num}" letter-spacing="1">DAY 7</text>`
+  :`<text y="10" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="34" fill="${P.num}">7</text><text y="30" text-anchor="middle" font-family="Lato" font-size="9" fill="${P.num}" letter-spacing="1.5">THE LID</text>`;
+ $('#vizsvg').innerHTML=`<svg viewBox="-185 -185 370 370" role="group" aria-label="Top view of the six-sided box: six drawers around, the lid in the middle"><polygon points="${[0,1,2,3,4,5].map(k=>V(R+12,k).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#834e43" stroke-width="1" opacity=".4"/>${s}<polygon points="${hex}" fill="${B.bell==='anniversary'?'#7a1518':(B.sealed?'#fffaf4':P.base)}" stroke="${P.ink}" stroke-width="1.5"/>${mid}</svg>`;
+ $('#bviz').classList.toggle('pick',pick);
+ const cap=[];if(B.bell)cap.push(BELLP[B.bell].n+(B.bell==='custom'&&B.occasion?` · ${B.occasion==='Something else'?(B.occOther||'Something else'):B.occasion}`:''));if(B.to)cap.push('for '+B.to);if(B.date)cap.push('arrives '+fmt(parseD(B.date),{day:'numeric',month:'short'}));
+ $('#vizcap').textContent=B.sealed?'Sealed with a bow.':cap.length?cap.join(' · '):'A top view of your box: six drawers, and the lid for day seven.';
+ if(pick)$$('#vizsvg .wd').forEach(g=>{const go=()=>{B.sel=+g.dataset.k;saveB();render()};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+function ribbon(){$('#ribbon').innerHTML=STN.map((n,i)=>{const cls=i<B.step?'ok':i===B.step?'cur':'';return `<li class="${cls}"><button type="button" ${i<B.step&&!B.sealed?'':'disabled'} data-go="${i}" aria-label="Step ${i+1}: ${n}"><span class="hx"><span>${i<B.step?'<svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>':i+1}</span></span><small>${n}</small></button></li>`}).join('');
+ $$('#ribbon [data-go]').forEach(b=>b.onclick=()=>{B.step=+b.dataset.go;saveB();render()})}
+const navH=(next='Next',back=true)=>`<div class="berr" id="berr" role="alert"></div><div class="bnav">${back?'<button type="button" class="btn b-line" data-back>Back</button>':'<span></span>'}${next?`<button type="button" class="btn b-red" data-next>${next}</button>`:''}</div>`;
+const err=m=>{$('#berr').textContent=m;return false};
+
+const STEPS2=[
+ {h:()=>`<h3 class="q">Which Bell are we making?</h3><p class="hint">Tap one to begin. You can change your mind later.</p>
+  <div class="bellpick">${Object.entries(BELLP).map(([id,p])=>`<button type="button" data-b="${id}" aria-pressed="${B.bell===id}"><svg viewBox="-13 -13 26 26" width="52" height="52"><path d="M0-12 10.4-6 10.4 6 0 12-10.4 6-10.4-6Z" fill="${p.base}" stroke="#834e43" stroke-width=".9"/><path d="M0-4.5 3.9-2.2 3.9 2.2 0 4.5-3.9 2.2-3.9-2.2Z" fill="none" stroke="${id==='anniversary'?'#f2d9c4':'#834e43'}" stroke-width=".7"/></svg><span><b>${p.n}</b><small>${p.line}</small></span></button>`).join('')}</div>
+  ${B.bell==='custom'?`<h3 class="q" style="font-size:26px;margin-top:22px">What's the occasion?</h3><div class="chipsrow">${OCCS.map(o=>`<button type="button" data-o="${o}" aria-pressed="${B.occasion===o}">${o}</button>`).join('')}</div>${B.occasion==='Something else'?`<input id="occOther" placeholder="Tell us the occasion" value="${esc(B.occOther)}" style="max-width:360px">`:''}`:''}
+  ${navH(B.bell==='custom'?'Next':'',false)}`,
+  bind:()=>{$$('[data-b]').forEach(b=>b.onclick=()=>{B.bell=b.dataset.b;B.occasion=BELLP[B.bell].occ;saveB();if(B.bell!=='custom'){render();setTimeout(()=>go(1),380)}else render()});
+   $$('[data-o]').forEach(b=>b.onclick=()=>{B.occasion=b.dataset.o;saveB();render()});const oo=$('#occOther');if(oo)oo.oninput=()=>{B.occOther=oo.value;saveB();viz()}},
+  ok:()=>!B.bell?err('Choose a Bell to begin.'):B.bell==='custom'&&!B.occasion?err('Pick the occasion.'):B.occasion==='Something else'&&!B.occOther.trim()?err('Tell us the occasion.'):true},
+ {h:()=>`<h3 class="q">Write the gift tag</h3><p class="hint">Who's it from, and who's the lucky one?</p>
+  <div class="gtag"><label>To <input id="tTo" placeholder="their name" value="${esc(B.to)}" autocomplete="off"></label><label>From <input id="tFrom" placeholder="your name" value="${esc(B.from)}" autocomplete="name"></label></div>
+  <p class="hint" style="margin-bottom:6px">${B.to?esc(B.to)+' is':'They\'re'} my…</p><div class="chipsrow">${RELS.map(o=>`<button type="button" data-r="${o}" aria-pressed="${B.rel===o}">${o}</button>`).join('')}</div>${navH()}`,
+  bind:()=>{$('#tTo').oninput=e=>{B.to=e.target.value;saveB();viz()};$('#tFrom').oninput=e=>{B.from=e.target.value;saveB()};$$('[data-r]').forEach(b=>b.onclick=()=>{B.rel=b.dataset.r;saveB();$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b))})},
+  ok:()=>!B.to.trim()?err('Who is the gift for?'):!B.from.trim()?err('Add your name on the tag.'):!B.rel?err('Choose how you know them.'):true},
+ {h:()=>{const birthday=B.bell==='birthday';const mn=birthday?addD(minDate(),7):minDate();const d=B.date&&parseD(B.date);const quick=[[14,'In 2 weeks'],[21,'In 3 weeks'],[30,'In a month']];
+  return birthday?`<h3 class="q">When is their birthday? 🎂</h3><p class="hint">Your KAYO BELL will arrive 7 days before their birthday. They'll open one surprise every day, counting down to their special day.</p>
+  <div class="datebox"><label class="f" for="bdate">Birthday date<input type="date" id="bdate" min="${ymd(mn)}" value="${esc(B.occasionDate)}" aria-label="Birthday date"></label></div>
+  ${B.occasionDate?`<p class="tip"><b>Delivery date:</b> ${fmt(addD(parseD(B.occasionDate),-7),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Your seven-day countdown will run from ${fmt(addD(parseD(B.occasionDate),-7),{day:'numeric',month:'short'})} to ${fmt(addD(parseD(B.occasionDate),-1),{day:'numeric',month:'short'})}.</p><div class="days7">${[0,1,2,3,4,5,6].map(i=>`<div style="animation-delay:${i*50}ms"><b>${i+1}</b><small>${fmt(addD(parseD(B.occasionDate),i-7))}</small></div>`).join('')}</div>`:''}${navH()}`:
+  `<h3 class="q">When should it arrive?</h3><p class="hint">Day one opens the day the box arrives. We need at least ${LEAD} days to curate and make it.</p>
+  <div class="datebox"><input type="date" id="bdate" min="${ymd(mn)}" value="${esc(B.date)}" aria-label="Arrival date"><div class="chipsrow" style="margin:0">${quick.map(([n,l])=>`<button type="button" data-q="${n}">${l}</button>`).join('')}</div></div>
+  ${d?`<div class="days7">${[0,1,2,3,4,5,6].map(i=>`<div style="animation-delay:${i*50}ms"><b>${i+1}</b><small>${fmt(addD(d,i))}</small></div>`).join('')}</div>`:''}
+  ${B.bell==='anniversary'?`<p class="tip">Choose an arrival date six days before your anniversary if you want day seven to land on the anniversary itself.</p>`:''}${navH()}`},
+  bind:()=>{const i=$('#bdate');i.onchange=()=>{if(B.bell==='birthday'){B.occasionDate=i.value;B.date=i.value?ymd(addD(parseD(i.value),-7)):''}else{B.date=i.value;B.occasionDate=''}saveB();render()};$$('[data-q]').forEach(b=>b.onclick=()=>{B.date=ymd(addD(new Date(),+b.dataset.q));saveB();render()})},
+  ok:()=>B.bell==='birthday'?(!B.occasionDate?err('Choose their birthday date.'):parseD(B.occasionDate)<parseD(ymd(addD(minDate(),7)))?err(`Please choose a birthday at least ${LEAD+7} days from today so we have time to prepare and deliver the Bell.`):true):(!B.date?err('Choose the arrival date.'):parseD(B.date)<parseD(ymd(minDate()))?err(`Please choose a date at least ${LEAD} days from today.`):true)},
+ {h:()=>{const p=pts(),k=B.sel,cur=B.drawers[k];const lab=p<=6?'Light and lovely':p<=8?'Nicely balanced':'Full of treats';
+  return `<h3 class="q">Fill the six drawers</h3><p class="hint">Choose a kind of gift for each day. We'll pick the exact gift from your choice. Tap a drawer on the box to change it.</p>
+  <div class="dhead"><span>${k+1}</span>Drawer ${k+1}${cur?`: <span style="font:inherit;color:var(--mute);font-weight:400">${gc(cur).n}</span>`:': what goes in?'}</div>
+  <div class="catgrid">${GC.map((c,i)=>{const ok=allowed(c,k)||cur===c.id;return `<button type="button" data-c="${c.id}" ${ok?'':'disabled'} aria-pressed="${cur===c.id}">${c.w>1?'<span class="plus">TREAT+</span>':''}<span class="ico" style="background:${TINT[i%TINT.length]}">${ico(c.ic,24)}</span><b>${c.n}</b><small>${c.d}</small></button>`}).join('')}</div>
+  <div class="meter" aria-hidden="true">${Array.from({length:MAXPTS},(_,i)=>`<i class="${i<p?'on':''}"></i>`).join('')}</div>
+  <div class="mrow"><span>Treat meter: <b style="color:var(--ink)">${lab}</b></span><span>${B.drawers.filter(Boolean).length} of 6 drawers filled</span></div>
+  <p style="font-size:13.5px;color:var(--mute);margin:8px 0 0">Up to three TREAT+ picks per box, and no more than two of the same kind, so every day feels different.</p>
+  <div class="tools"><button type="button" class="btn b-line" id="shuf">Surprise me: fill the rest</button><button type="button" class="btn b-line" id="clr" style="box-shadow:none;color:var(--mute)">Clear drawers</button></div>${navH()}`},
+  bind:()=>{$$('[data-c]').forEach(b=>b.onclick=()=>{const k=B.sel;B.drawers[k]=b.dataset.c;const nx=B.drawers.findIndex((x,i)=>!x&&i!==k);if(nx>=0)B.sel=nx;saveB();render()});
+   $('#shuf').onclick=()=>{for(let k=0;k<6;k++){if(B.drawers[k])continue;const opts=GC.filter(c=>allowed(c,k)&&!B.drawers.includes(c.id));const pool=opts.length?opts:GC.filter(c=>allowed(c,k));B.drawers[k]=pool[Math.floor(Math.random()*pool.length)].id}saveB();render()};
+   $('#clr').onclick=()=>{B.drawers=[null,null,null,null,null,null];B.sel=0;saveB();render()}},
+  ok:()=>B.drawers.every(Boolean)?true:err('Fill all six drawers (or tap "Surprise me").')},
+ {h:()=>`<h3 class="q">Day seven: the lid</h3><p class="hint">The final surprise lives under the lid. Who's choosing it?</p>
+  <div class="big2"><button type="button" data-f="own" aria-pressed="${B.fmode==='own'}">${ico(FIN[0].ic,28,'#9b1d20')}<b>I'll give the final gift</b><small>Something you've already chosen</small></button><button type="button" data-f="us" aria-pressed="${B.fmode==='us'}">${ico(FIN[3].ic,28,'#9b1d20')}<b>Find something for me</b><small>Pick a direction and we'll do the rest</small></button></div>
+  ${B.fmode==='own'?`<div class="chipsrow"><button type="button" data-fo="send" aria-pressed="${B.fown==='send'}">I'll send it to KAYO BELL to place inside</button><button type="button" data-fo="self" aria-pressed="${B.fown==='self'}">I'll add it myself after delivery</button></div>`:''}
+  ${B.fmode==='us'?`<div class="catgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${FIN.map((c,i)=>`<button type="button" data-fc="${c.id}" aria-pressed="${B.fcat===c.id}" style="${B.fcat===c.id?'border-color:var(--red);background:var(--blush)':''}"><span class="ico" style="background:${TINT[(i+2)%TINT.length]}">${ico(c.ic,24)}</span><b>${c.n}</b><small>${c.d}</small></button>`).join('')}</div>`:''}${navH()}`,
+  bind:()=>{$$('[data-f]').forEach(b=>b.onclick=()=>{B.fmode=b.dataset.f;saveB();render()});$$('[data-fo]').forEach(b=>b.onclick=()=>{B.fown=b.dataset.fo;saveB();render()});$$('[data-fc]').forEach(b=>b.onclick=()=>{B.fcat=b.dataset.fc;saveB();render()})},
+  ok:()=>!B.fmode?err('Choose who picks the final gift.'):B.fmode==='own'&&!B.fown?err('Tell us how the final gift gets inside.'):B.fmode==='us'&&!B.fcat?err('Pick a direction for the final gift.'):true},
+ {h:()=>{const occ=B.bell==='custom'?(B.occasion==='Something else'?B.occOther:B.occasion):'';
+  return `<h3 class="q">Seal it with a bow</h3><p class="hint">Here's your Bell. We'll choose each gift from your categories, then send you the plan and a quote. Nothing is charged until you approve.</p>
+  <div class="letter">Dear KAYO BELL,<br>please make a <em>${BELLP[B.bell].n}</em>${occ?` for a <em>${esc(occ)}</em>`:''} for <em>${esc(B.to)}</em>, my ${esc(B.rel.toLowerCase())}, arriving on <em>${fmt(parseD(B.date),{weekday:'long',day:'numeric',month:'long'})}</em>.
+  <ol>${B.drawers.map(id=>`<li>${gc(id).n}</li>`).join('')}<li>${B.fmode==='own'?'My own final gift':FIN.find(x=>x.id===B.fcat).n}</li></ol>With love, <em>${esc(B.from)}</em></div>
+  <p class="hint" style="margin-bottom:6px;font-weight:700;color:var(--ink)">Roughly what would you like to spend?</p><div class="chipsrow">${BUD2.map(o=>`<button type="button" data-bu="${o}" aria-pressed="${B.budget===o}">${o}</button>`).join('')}</div>
+  <div class="row2"><label class="f">Your email<input id="bem" type="email" autocomplete="email" value="${esc(B.email)}"></label><label class="f">Phone or WhatsApp <span class="o">(optional)</span><input id="bph" type="tel" autocomplete="tel" value="${esc(B.phone)}"></label></div>
+  <label class="f">Anything we should know? <span class="o">(likes, dislikes, allergies)</span><textarea id="bno">${esc(B.notes)}</textarea></label>
+  <label class="chk"><input type="checkbox" id="bco" ${B.consent?'checked':''}><span>KAYO BELL may contact me about this request. <a href="#privacy">Privacy</a></span></label>${navH('Seal it with a bow')}`},
+  bind:()=>{$$('[data-bu]').forEach(b=>b.onclick=()=>{B.budget=b.dataset.bu;saveB();$$('[data-bu]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+   $('#bem').oninput=e=>{B.email=e.target.value;saveB()};$('#bph').oninput=e=>{B.phone=e.target.value;saveB()};$('#bno').oninput=e=>{B.notes=e.target.value;saveB()};$('#bco').onchange=e=>{B.consent=e.target.checked;saveB()}},
+  ok:()=>!B.budget?err('Pick a rough budget, or "Not sure yet".'):!validEmail(B.email)?err('Please check your email address.'):!B.consent?err('Please tick the box so we can reply.'):true}
+];
+function go(n){B.step=Math.max(0,Math.min(5,n));saveB();render();const t=$('#builder');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start',behavior:'smooth'})}
+let lastStep=-1;function render(){ribbon();viz();const S=STEPS2[B.step];const an=lastStep!==B.step;lastStep=B.step;$('#bstage').innerHTML=`<div class="stage2${an?' anim':''}">${S.h()}</div>`;S.bind();$('#bstage').oninput=()=>{const e=$('#berr');if(e)e.textContent=''};
+ const nx=$('[data-next]'),bk=$('[data-back]');if(bk)bk.onclick=()=>go(B.step-1);
+ if(nx)nx.onclick=async()=>{if(S.ok()!==true)return;if(B.step<5)return go(B.step+1);
+  nx.disabled=true;nx.textContent='Sealing…';
+  const data={bell:BELLP[B.bell].n,occasion:B.bell==='custom'?(B.occasion==='Something else'?B.occOther:B.occasion):BELLP[B.bell].occ,occasionDate:B.occasionDate||'',to:B.to,from:B.from,yname:B.from,rel:B.rel,arrival:B.date,drawers:B.drawers.map(id=>gc(id).n),finale:B.fmode==='own'?(B.fown==='send'?'Own gift, sent to KAYO BELL':'Own gift, added after delivery'):FIN.find(x=>x.id===B.fcat).n,budget:B.budget,email:B.email,phone:B.phone,notes:B.notes};
+  const res=await save('build',data);
+  if(res==='ok'){B.sealed=true;viz();ribbon();confetti();$('#bstage').innerHTML=`<div class="stage2 center">${okIcon}<h3 class="q">It's sealed. ${esc(B.to)}'s week is in good hands.</h3><p class="lede" style="margin:0 auto 20px">We'll pick a gift for each drawer from your choices and email you the plan and a quote within two working days. Nothing is charged until you approve it.</p><button type="button" class="btn b-line" id="again">Build another Bell</button></div>`;
+   $('#again').onclick=()=>{B=fresh();saveB();render()};try{localStorage.removeItem('kb-build')}catch(e){}}
+  else{nx.disabled=false;nx.textContent='Seal it with a bow';err('We couldn\'t send this from here. Your Bell is saved on this device; please message us on Instagram at @kayo_bells and we\'ll take it from there.')}};
+}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='confetti';const C=['#9b1d20','#f6dfdc','#f6e3b4','#834e43','#fdf1d2'];
+ c.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%5]};--dx:${(Math.random()*160-80).toFixed(0)}px;--r:${(Math.random()*720).toFixed(0)}deg;animation-delay:${(Math.random()*.5).toFixed(2)}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3400)}
+function openBuilder(id){if(id&&BELLP[id]&&!B.sealed){if(B.bell!==id){B.bell=id;B.occasion=BELLP[id].occ;B.occOther=''}B.step=id==='custom'?0:Math.max(B.step,1)}saveB();render();setTimeout(()=>$('#builder').scrollIntoView({block:'start',behavior:'smooth'}),60)}
+render();
+
+/* ---------- faq ---------- */
+$('#faqs').insertAdjacentHTML('beforeend',FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')+`<p class="center" style="margin-top:28px">Something else? <a href="#contact">Ask us</a>.</p>`);
+
+/* ---------- inbox ---------- */
+async function loadInbox(){const el=$('#inbox');const db=await dbP;if(!db){el.textContent='The enquiry store isn\'t available in this view.';return}
+ try{const qs=await db.collection('enquiries').get();const rows=[];qs.docs.forEach(d=>(d.data().items||[]).forEach(it=>rows.push(it)));rows.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const n=k=>rows.filter(r=>r.kind===k).length;const by={};rows.forEach(r=>{const k=r.bell||r.occasion;if(k)by[k]=(by[k]||0)+1});
+  el.innerHTML=`<div class="kpis"><div><b>${rows.length}</b>All enquiries</div><div><b>${n('build')+n('custom')}</b>Bell requests</div><div><b>${n('notify')}</b>Notify me</div><div><b>${n('contact')}</b>Messages</div></div>
+  <p style="color:var(--mute)">Interest by Bell or occasion: ${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(k)} (${v})`).join(' · ')||'none yet'}</p>
+  ${rows.length?`<table class="stack"><thead><tr><th>When</th><th>Type</th><th>Name</th><th>Email</th><th>Details</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString())}</td><td>${esc(r.kind)}</td><td>${esc(r.name||r.yname||r.from)}</td><td>${esc(r.email||r.yemail)}</td><td>${esc(r.kind==='build'?`${r.bell||''} for ${r.to||''} (${r.rel||''}) from ${r.from||''}, arriving ${r.arrival||''}. Drawers: ${(r.drawers||[]).join(', ')}. Day 7: ${r.finale||''}. Budget ${r.budget||'–'}. ${r.notes||''}`:r.kind==='custom'?`${r.occasion||''} for ${r.rname||''} on ${r.date||''}. Budget ${r.budget||'–'}. Loves: ${r.loves||''}`:r.kind==='notify'?(r.bell||'Any Bell'):`${r.topic||''}: ${r.message||''}`)}</td></tr>`).join('')}</tbody></table>`:'<p>No enquiries yet.</p>'}`}
+ catch(e){el.textContent='Only the site owner can see enquiries here.'}}
+
+/* ---------- router ---------- */
+const VIEWS=['home','how','bells','story','notify','contact','faq','privacy','terms','inbox'];
+const TITLES={how:'How it works',bells:'The Bells',story:'Our story',notify:'Notify me',contact:'Contact',faq:'FAQ',privacy:'Privacy',terms:'Terms'};
+function route(){const h=(location.hash||'#home').slice(1);let v=h;
+ let bld=null;if(h.startsWith('bell-')){v='bell';showBell(h.slice(5))}else if(h==='build'||h==='custom'||h.startsWith('build-')){v='home';bld=h==='custom'?'custom':h.slice(6)||''}else if(!VIEWS.includes(h))v='home';
+ $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+ $$('.hd nav a,.drawer a').forEach(a=>{const on=a.getAttribute('href')==='#'+(bld!==null?'build':v)||(v==='bell'&&a.getAttribute('href')==='#bells');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ $('#drawer').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ if(v!=='home')setOpen(false);if(v==='inbox')loadInbox();
+ document.title=TITLES[v]?TITLES[v]+' · KAYO BELL':'KAYO BELL';if(bld!==null){setOpen(false);openBuilder(bld)}else window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#burger').onclick=()=>{const o=$('#drawer').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+route();
+}
+</script>
+</body>
+</html>
